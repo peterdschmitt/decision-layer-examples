@@ -34,7 +34,7 @@ The stand-in decision model alone grants two over-broad roles on requests it is 
 Python 3.10 or newer, standard library only, no key needed.
 
 ```bash
-python3 -m unittest test_role   # 29 offline tests, from this folder
+python3 -m unittest test_role   # 28 offline tests, from this folder
 python3 run.py                  # the four setups and the bar check on the made-up requests
 ```
 
