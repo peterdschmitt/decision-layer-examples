@@ -36,7 +36,7 @@ python3 run.py                    # both methods on the made-up trial
 
 To go live, replace `stand_in_llm` and `stand_in_decide` with your own calls:
 
-- `llm_write_questions(rules) -> [{"text": ..., "kind": "include" | "exclude"}]`. Have a person read these before the first run.
+- `llm_write_questions(rules) -> [{"text": ..., "kind": "include" | "exclude"}]`. Write each rule plainly, one condition per rule, before the first run.
 - `decide(question, document, ["yes", "no", "not documented"]) -> {option: probability}`, adding up to about 1. Anything else is refused.
 
 Keys, if your models need them, are read from your environment by your own code. Nothing here prints or logs them. Patient records should stay on your own machines.
