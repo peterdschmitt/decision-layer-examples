@@ -26,7 +26,7 @@ def match_supplier(receipt, suppliers, decide, reason, bar=BAR, lead=LEAD):
     if _valid(chances):
         ranked = sorted(chances.items(), key=lambda kv: kv[1], reverse=True)
         (best, top), (_, second) = ranked[0], ranked[1]
-        if top >= bar and top - second >= lead:
+        if top >= bar and round(top - second, 4) >= lead:
             return best, STRAIGHT
     return reason(receipt["document"], options), TO_LLM
 
