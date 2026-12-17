@@ -6,7 +6,7 @@ The pattern is based on the public repository of Drew Dowd, an operations lead a
 
 ## In plain words
 
-**What the decision model does.** It puts each part of a recording into one of four groups: the keeper, an earlier take said again later, a false start, or an aside. It also says how sure it is. It never writes.
+**What the decision model does.** It puts each part of a recording into one of four groups: the keeper, an earlier take redone later, a false start, or an aside. It also says how sure it is. It never writes.
 
 **What the bar is.** How sure the decision model must be before its call is used alone. Below the bar, the LLM decides.
 
@@ -45,4 +45,4 @@ python3 run.py                   # test two decisions, then plan one recording
 
 ### To use it for real
 
-Replace `decide` with a call to your decision model that returns a group and a certainty from 0 to 1. Replace `llm_decide` with a call to your LLM that receives only the unsure parts. Build the past-work sets from your own items with answers a person marked. Shuffle the order of the options when you test, because some decision models lean toward the first option listed.
+Replace `decide` with a call to your decision model that sees the part and the whole transcript and returns a group and a certainty from 0 to 1. Replace `llm_decide` with a call to your LLM that receives only the unsure parts. Build the past-work sets from your own items with answers a person marked. Shuffle the order of the options when you test, because some decision models lean toward the first option listed.

@@ -5,12 +5,12 @@ from takes import GROUPS, coverage_table, plan_takes, ready, safe_decide
 
 
 def fixed(group, sure):
-    return lambda part, groups: (group, sure)
+    return lambda part, context, groups: (group, sure)
 
 
 class SafeDecide(unittest.TestCase):
     def test_error_counts_as_unsure(self):
-        def boom(part, groups):
+        def boom(part, context, groups):
             raise TimeoutError
         self.assertEqual(safe_decide(boom, {}), (None, 0.0))
 

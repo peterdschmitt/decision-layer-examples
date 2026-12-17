@@ -4,18 +4,18 @@
 PARTS = [
     {"id": "p01", "text": "Okay, one more time.", "truth": "aside", "dm": ("aside", 0.97)},
     {"id": "p02", "text": "Tired of ads that don't", "truth": "false_start", "dm": ("false_start", 0.91)},
-    {"id": "p03", "text": "Tired of ads that don't sell?", "truth": "said_again_later", "dm": ("said_again_later", 0.74)},
+    {"id": "p03", "text": "Tired of ads that don't sell?", "truth": "redone_later", "dm": ("redone_later", 0.74)},
     {"id": "p04", "text": "Sorry, sorry.", "truth": "aside", "dm": ("aside", 0.99)},
     {"id": "p05", "text": "Tired of ads that don't sell?", "truth": "keeper", "dm": ("keeper", 0.88)},
     {"id": "p06", "text": "We make all of", "truth": "false_start", "dm": ("keeper", 0.41)},
     {"id": "p07", "text": "We make all of it for you.", "truth": "keeper", "dm": ("keeper", 0.93)},
-    {"id": "p08", "text": "Start today, it's free.", "truth": "said_again_later", "dm": ("keeper", 0.55)},
+    {"id": "p08", "text": "Start today, it's free.", "truth": "redone_later", "dm": ("keeper", 0.55)},
     {"id": "p09", "text": "Start today. It's free.", "truth": "keeper", "dm": ("keeper", 0.81)},
     {"id": "p10", "text": "Ugh.", "truth": "aside", "dm": ("aside", 0.95)},
 ]
 
 
-def decide(part, groups):
+def decide(part, context, groups):
     """Stand-in for the decision model: a group and how sure it is."""
     return part["dm"]
 
@@ -32,8 +32,8 @@ def _labelled(rows):
 
 TAKES_PAST = _labelled(
     [("keeper", "keeper", 0.9)] * 8 + [("false_start", "false_start", 0.85)] * 5
-    + [("aside", "aside", 0.97)] * 4 + [("said_again_later", "said_again_later", 0.75)] * 2
-    + [("said_again_later", "keeper", 0.6)] * 1)
+    + [("aside", "aside", 0.97)] * 4 + [("redone_later", "redone_later", 0.75)] * 2
+    + [("redone_later", "keeper", 0.6)] * 1)
 
 CUTAWAY = ["stay_on_speaker", "cut_away"]
 CUTAWAY_PAST = _labelled(   # a taste call: the decision model is often sure and wrong

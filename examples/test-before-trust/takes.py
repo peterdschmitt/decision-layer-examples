@@ -5,13 +5,13 @@ Parts below the bar go to the LLM. A decision is only handed over after it
 passes a test on past work with the right answers marked.
 """
 
-GROUPS = ["keeper", "said_again_later", "false_start", "aside"]
+GROUPS = ["keeper", "redone_later", "false_start", "aside"]
 
 
-def safe_decide(decide, part, groups=GROUPS):
+def safe_decide(decide, part, context=(), groups=GROUPS):
     """Call the decision model. Any error or odd answer counts as unsure."""
     try:
-        group, sure = decide(part, groups)
+        group, sure = decide(part, context, groups)   # the decision model sees the whole transcript
     except Exception:
         return None, 0.0
     if group not in groups or not isinstance(sure, (int, float)) or not 0 <= sure <= 1:
@@ -23,7 +23,7 @@ def plan_takes(parts, decide, llm_decide, bar=0.70):
     """Return (keep, cut, unsure). The LLM sees only the unsure parts."""
     keep, cut, unsure = [], [], []
     for part in parts:
-        group, sure = safe_decide(decide, part)
+        group, sure = safe_decide(decide, part, parts)
         if group is None or sure < bar:
             unsure.append(part)
         elif group == "keeper":
@@ -42,7 +42,7 @@ def plan_takes(parts, decide, llm_decide, bar=0.70):
 
 def coverage_table(labelled, decide, bars=(0.0, 0.5, 0.7, 0.8, 0.9, 0.95), groups=GROUPS):
     """For each bar: how many items the decision model settles alone, and how many of those are right."""
-    answers = [(safe_decide(decide, item, groups), item["truth"]) for item in labelled]
+    answers = [(safe_decide(decide, item, labelled, groups), item["truth"]) for item in labelled]
     rows = []
     for bar in bars:
         settled = [(g, t) for (g, s), t in answers if g is not None and s >= bar]
