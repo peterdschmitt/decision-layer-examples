@@ -24,6 +24,12 @@ class FirstScreen(unittest.TestCase):
         sent, _, _ = first_screen([remark("a", "we should hang out for real")], decide, old_llm)
         self.assertEqual(len(sent), 1)
 
+    def test_sure_no_with_a_harm_type_moves_on(self):
+        def sure_meetup(r, q):
+            return {"invites_contact_swap": "no", "type": "meeting_up"}, 0.99
+        sent, _, _ = first_screen([remark("a", "see you at the park")], sure_meetup, old_llm)
+        self.assertEqual(len(sent), 1)
+
     def test_type_travels_with_remark(self):
         sent, _, _ = first_screen([remark("a", "where do you live")], decide, old_llm)
         self.assertEqual(sent[0][1], "personal_details")

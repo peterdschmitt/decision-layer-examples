@@ -14,7 +14,7 @@ What the example does:
    remarks people already marked. `ready` refuses the swap if the new screen
    misses more real violations than the old one.
 2. **Screens remarks.** `first_screen` sends a remark on if the answer is "yes",
-   or if a "no" is below the bar (unsure). If the decision model fails or gives an
+   if it names any type of harm, or if a "no" is below the bar (unsure). If the decision model fails or gives an
    answer outside the lists, the old LLM answers instead.
 3. **Shows the bill.** `bill_after` turns per-stage cost changes into shares of the
    old bill, so a rise in the later stages is visible next to the drop in the first.

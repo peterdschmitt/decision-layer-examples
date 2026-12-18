@@ -37,7 +37,7 @@ def first_screen(remarks, decide, old_llm, bar=BAR):
         except (DecisionFailed, ValueError):
             answer, sure = check_answer(old_llm(remark)), 1.0
             used_old.append(remark["id"])
-        if answer["invites_contact_swap"] == "yes" or sure < bar:
+        if answer["invites_contact_swap"] == "yes" or answer["type"] != "none" or sure < bar:
             sent_on.append((remark, answer["type"]))
         else:
             stopped.append(remark)
