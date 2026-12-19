@@ -8,7 +8,8 @@ from dataclasses import dataclass
 from typing import Callable
 
 BAR = 0.90   # act on a choice only at this certainty
-TIE = 0.05   # two choices this close: ask the user
+TIE = 0.05   # two likely choices this close: ask the user
+LIKELY = 0.30  # ...and both at least this likely
 
 
 @dataclass
@@ -38,7 +39,7 @@ def build_report(request, steps, decide, ask_user, llm_build, run, bar=BAR, tie=
         ranked = rank(decide(request, step.question, step.options(plan)))
         best, sure = ranked[0]
         next_sure = ranked[1][1] if len(ranked) > 1 else 0.0
-        if sure >= bar and sure - next_sure < tie:
+        if next_sure >= LIKELY and sure - next_sure < tie:
             best = ask_user(step.question, [best, ranked[1][0]])
             asked = True
         elif sure < bar:
