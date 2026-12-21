@@ -47,4 +47,10 @@ def break_even_volume(server_per_month, llm_per_call, share_to_llm):
     saved_per_case = llm_per_call * (1 - share_to_llm)
     if saved_per_case <= 0:
         return None
-    return int(server_per_month // saved_per_case) + 1
+    n = int(server_per_month // saved_per_case) + 1
+    # Correct for floating-point rounding so the answer is exact.
+    while not decision_model_pays(n, server_per_month, llm_per_call, share_to_llm):
+        n += 1
+    while n > 1 and decision_model_pays(n - 1, server_per_month, llm_per_call, share_to_llm):
+        n -= 1
+    return n
