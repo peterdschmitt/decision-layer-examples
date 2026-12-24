@@ -2,7 +2,7 @@
 
 A worked example for the Decision Layer post on Amazon's EMA research. An AI
 agent that repeats work builds up a history of attempts, with test results.
-Most of that history is noise for any one new task. Here, an LLM proposes
+Some of that history comes from unrelated jobs, and some of it misleads. Here, an LLM proposes
 advice from the history, and a decision model decides what the agent is told:
 
 1. `related_runs()`: the decision model decides which past runs are related
