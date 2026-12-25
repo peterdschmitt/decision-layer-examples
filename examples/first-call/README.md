@@ -1,7 +1,7 @@
 # The first call on every help desk message
 
-A worked example for the Decision Layer post on IBM's AskIBM test. Many AI
-assistants ask a large LLM to make one routine choice on every message: run a
+A worked example for the Decision Layer post on IBM's AskIBM test. IBM's help
+assistant asks a large LLM to make one routine choice on every message: run a
 quick action, answer from search, or hand the question to specialist agents.
 Here a decision model makes that first call, and close calls go to the LLM.
 
