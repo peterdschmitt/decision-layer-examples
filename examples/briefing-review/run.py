@@ -12,4 +12,4 @@ if __name__ == "__main__":
     print(f"rewrites backed by sources: {share_backed(rewrites):.0%} (originals {share_backed(originals):.0%})")
     print("rewrites that changed the claims:", sum(claims_changed(o, r) for o, r in pairs), "of", len(pairs))
     print(f"all stories backed, before: {share_backed(day):.0%}, after: {share_backed(result['published']):.0%}")
-    print("Read every pair above before you trust the rewrites.")
+    print("Before you switch it on, have people read a sample of these pairs.")
