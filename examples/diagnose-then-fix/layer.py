@@ -6,23 +6,29 @@ sure it is. The LLM writes only the fix. Code runs a real check and loops.
 
 FAULTS = ["wrong_command", "wrong_order", "missing_step", "wrong_value", "other"]
 TRIES = 5
+BAR = 0.60  # your bar: how sure is sure enough, picked before testing
 
 
-def repair(item, gather_clues, decide, write_fix, passes, tries=TRIES):
-    """Return (fix or None, last fault, how sure, attempts used)."""
-    fault, sure = None, None
-    clues = list(gather_clues(item))
+def repair(item, gather_clues, decide, write_fix, passes, tries=TRIES, bar=BAR):
+    """Return (fix or None, fault named to the LLM or None, how sure, attempts used).
+
+    Below the bar, the LLM fixes from the clues alone. A decide() that gives no
+    number (an LLM answering in text) always passes its fault on.
+    """
+    named, sure, history = None, None, []
     for attempt in range(1, tries + 1):
+        clues = list(gather_clues(item)) + history
         fault, sure = decide(item, clues, FAULTS)
         if fault not in FAULTS:
             raise ValueError("decide() must pick from FAULTS")
-        fix = write_fix(item, clues, fault)
+        named = fault if sure is None or sure >= bar else None
+        fix = write_fix(item, clues, named)
         ok, error = passes(item, fix)
         if ok:
-            return fix, fault, sure, attempt
+            return fix, named, sure, attempt
         item = dict(item, last_fix=fix)
-        clues = list(gather_clues(item)) + [error]
-    return None, fault, sure, tries  # hand to a person
+        history = history + [error]
+    return None, named, sure, tries  # hand to a person
 
 
 def compare(items, setups, gather_clues, passes):

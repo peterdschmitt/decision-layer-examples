@@ -1,6 +1,6 @@
 import unittest
 
-from layer import FAULTS, TRIES, compare, repair, share
+from layer import BAR, FAULTS, TRIES, compare, repair, share
 from made_up import Meter, gather_clues, items, make_decision_model, make_write_fix, passes, setups
 
 
@@ -42,6 +42,17 @@ class RepairTests(unittest.TestCase):
     def test_decide_must_pick_from_list(self):
         with self.assertRaises(ValueError):
             repair(self.item, gather_clues, fixed_decide("a paragraph of prose"), self.write_fix, passes)
+
+    def test_below_bar_names_no_fault(self):
+        seen = []
+
+        def write_fix(item, clues, fault):
+            seen.append(fault)
+            return {"id": 1, "fault_fixed": "x", "good": True}
+
+        fix, named, _, _ = repair(self.item, gather_clues, fixed_decide("wrong_order", BAR - 0.01), write_fix, passes)
+        self.assertIsNone(named)
+        self.assertEqual(seen, [None])
 
     def test_decision_model_gives_a_percentage(self):
         m = Meter()

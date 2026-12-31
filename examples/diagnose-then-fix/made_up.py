@@ -57,6 +57,10 @@ def make_llm_diagnose(meter, accuracy=0.8):
 def make_write_fix(meter):
     def write_fix(item, clues, fault):
         meter.add("llm_fix")
+        if fault is None:  # no fault named: the LLM fixes from the clues alone
+            rng = random.Random(f"{item['id']}-{len(clues)}-fix")
+            good = (not item["hard"]) and rng.random() < 0.6
+            return {"id": item["id"], "fault_fixed": "from clues", "good": good}
         return {"id": item["id"], "fault_fixed": fault, "good": fault == item["truth"]}
     return write_fix
 
