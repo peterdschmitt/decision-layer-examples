@@ -33,7 +33,7 @@ class RepairTests(unittest.TestCase):
 
         def decide(item, clues, faults):
             seen.append(list(clues))
-            return ("wrong_order" if len(seen) > 1 else "wrong_value"), 0.5
+            return ("wrong_order" if len(seen) > 1 else "wrong_value"), 0.9
 
         fix, _, _, tries = repair(self.item, gather_clues, decide, self.write_fix, passes)
         self.assertEqual(tries, 2)
