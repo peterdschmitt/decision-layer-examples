@@ -15,8 +15,9 @@ matter: calls, recordings, contracts, logs.
    many pieces of real content were cut, and how many match pieces were left.
 
 Everything in `made_up.py` is invented, including a "segue" piece before
-each ad that fools the decision model into starting early. That is the weak
-spot the LLM check is there to fix. Replace the stand-ins with your own calls
+each ad that fools the decision model into starting early. In this made-up
+data, the LLM check is there to fix that. No real test shows how much such a
+check helps. Replace the stand-ins with your own calls
 and your own marked material. Any gain in your work is expected, not measured.
 
 - `layer.py`: the pattern.
